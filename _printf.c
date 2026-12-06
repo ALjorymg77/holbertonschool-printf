@@ -17,7 +17,6 @@ int _printf(const char *format, ...)
 
 	if (format == NULL)
 		return (-1);
-
 	va_start(args, format);
 	for (; *format != '\0'; format++)
 	{
@@ -35,6 +34,11 @@ int _printf(const char *format, ...)
 			written = print_string(va_arg(args, char *));
 			format++;
 		}
+		else if (format[1] == 'd' || format[1] == 'i')
+		{
+			written = print_int(va_arg(args, int));
+			format++;
+		}
 		else
 		{
 			written = print_char('%');
@@ -42,12 +46,9 @@ int _printf(const char *format, ...)
 				format++;
 		}
 		if (written < 0 || written > INT_MAX - count)
-		{
-			count = -1;
 			break;
-		}
 		count += written;
 	}
 	va_end(args);
-	return (count);
+	return (*format == '\0' ? count : -1);
 }
